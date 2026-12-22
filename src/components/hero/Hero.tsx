@@ -92,7 +92,7 @@ export function Hero({ onOpen3D }: HeroProps) {
               </p>
               <div className="flex items-center gap-2 mt-4 text-[11px] font-telemetry text-[var(--text-muted)]">
                 <Layers className="w-3.5 h-3.5 text-[var(--accent)]" />
-                <span>Next.js • NestJS • WebSockets • MERN Stack</span>
+                <span>Next.js • NestJS • LLM Integration • WebSockets</span>
               </div>
             </div>
 
@@ -105,7 +105,7 @@ export function Hero({ onOpen3D }: HeroProps) {
                 SANDIP
               </h1>
               <p className="text-xs sm:text-sm font-telemetry text-[var(--accent)] tracking-widest uppercase font-bold">
-                FULL STACK DEVELOPER
+                FULL STACK &amp; AI ENGINEER
               </p>
 
               {/* Action Buttons */}

@@ -92,7 +92,7 @@ export function ContactSection() {
         {/* Section Header */}
         <div className="max-w-3xl mb-16">
           <div className="section-tag">
-            <span>06</span>
+            <span>07</span>
             <span>—</span>
             <span>Direct Channels</span>
           </div>

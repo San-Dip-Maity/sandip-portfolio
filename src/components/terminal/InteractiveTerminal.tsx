@@ -26,7 +26,7 @@ export function InteractiveTerminal() {
   const terminalBodyRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
 
-  const quickPills = ["help", "about", "skills", "projects", "exp", "contact", "resume", "clear"];
+  const quickPills = ["help", "about", "skills", "ai", "projects", "exp", "contact", "resume", "clear"];
 
   // Only scroll the terminal container itself, never the whole window
   useEffect(() => {
@@ -109,7 +109,7 @@ export function InteractiveTerminal() {
         {/* Section Header */}
         <div className="max-w-3xl mb-12">
           <div className="section-tag">
-            <span>05</span>
+            <span>06</span>
             <span>—</span>
             <span>Developer Shell</span>
           </div>

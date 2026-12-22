@@ -25,6 +25,8 @@ export function SkillsMatrix() {
         return "text-indigo-500 border-indigo-500/30 bg-indigo-500/10";
       case "Security & Auth":
         return "text-rose-500 border-rose-500/30 bg-rose-500/10";
+      case "AI & LLM":
+        return "text-[var(--accent)] border-[var(--accent)]/30 bg-[var(--accent)]/10";
       default:
         return "text-[var(--text-secondary)] border-[var(--border-subtle)] bg-[var(--bg-secondary)]";
     }
@@ -40,7 +42,7 @@ export function SkillsMatrix() {
         {/* Section Header */}
         <div className="max-w-3xl mb-12">
           <div className="section-tag">
-            <span>03</span>
+            <span>04</span>
             <span>—</span>
             <span>Skills &amp; Periodic Elements</span>
           </div>
@@ -63,7 +65,7 @@ export function SkillsMatrix() {
                 onClick={() => setSelectedCategory(category)}
                 className={`px-3.5 py-1.5 rounded-full text-xs font-telemetry tracking-wide transition-all cursor-pointer ${
                   isSelected
-                    ? "bg-[var(--accent-cyan)] text-white dark:text-[#090a0f] font-bold shadow-md shadow-[var(--accent-cyan)]/20"
+                    ? "bg-[var(--accent)] text-[#090a0f] font-bold shadow-md shadow-[var(--accent)]/20"
                     : "bg-[var(--bg-card)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] border border-[var(--border-subtle)]"
                 }`}
               >
@@ -154,7 +156,7 @@ export function SkillsMatrix() {
               {/* In-Depth Description */}
               <div className="mb-6">
                 <span className="block text-[11px] font-telemetry uppercase tracking-wider text-[var(--text-muted)] mb-1.5">
-                  Production Application:
+                  How I use it:
                 </span>
                 <p className="text-xs sm:text-sm text-[var(--text-secondary)] leading-relaxed bg-[var(--bg-secondary)] p-3.5 rounded-xl border border-[var(--border-subtle)]">
                   {activeSkill.description}
@@ -164,7 +166,7 @@ export function SkillsMatrix() {
               {/* Deployed In Systems */}
               <div className="mb-6">
                 <span className="block text-[11px] font-telemetry uppercase tracking-wider text-[var(--text-muted)] mb-1.5">
-                  Key Projects Deployed:
+                  Used in:
                 </span>
                 <div className="p-3 rounded-xl bg-[var(--bg-secondary)] border border-[var(--border-subtle)] flex items-center gap-2 text-xs font-telemetry text-[var(--accent-cyan)]">
                   <CheckCircle className="w-4 h-4 text-emerald-500 shrink-0" />
@@ -176,7 +178,7 @@ export function SkillsMatrix() {
               <div className="pt-4 border-t border-[var(--border-subtle)] flex items-center justify-between text-xs font-telemetry">
                 <span className="text-[var(--text-muted)]">Experience:</span>
                 <span className="text-emerald-500 font-bold">
-                  {activeSkill.experience} Verified
+                  {activeSkill.experience}
                 </span>
               </div>
             </div>

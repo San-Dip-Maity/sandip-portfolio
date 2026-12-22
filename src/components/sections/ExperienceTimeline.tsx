@@ -47,7 +47,7 @@ export function ExperienceTimeline() {
         {/* Section Header */}
         <div className="max-w-3xl mb-16">
           <div className="section-tag">
-            <span>04</span>
+            <span>05</span>
             <span>—</span>
             <span>Chronological Journey</span>
           </div>

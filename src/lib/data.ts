@@ -29,7 +29,7 @@ export interface SkillItem {
   atomicNumber: number;
   symbol: string;
   name: string;
-  category: 'Frontend' | 'Backend' | 'Database' | 'Cloud & DevOps' | 'Security & Auth';
+  category: 'Frontend' | 'Backend' | 'Database' | 'Cloud & DevOps' | 'Security & Auth' | 'AI & LLM';
   level: 'Expert' | 'Advanced' | 'Proficient';
   experience: string;
   description: string;
@@ -55,6 +55,16 @@ export interface ProjectItem {
   type: 'collaborative' | 'enterprise-hrms' | 'erp-microservices' | 'api-gateway';
 }
 
+export interface AiProjectItem {
+  id: string;
+  title: string;
+  kicker: string;
+  description: string;
+  steps: { title: string; detail: string }[];
+  techStack: string[];
+  status: string;
+}
+
 export interface ExperienceItem {
   id: string;
   index: string;
@@ -72,9 +82,9 @@ export const PROFILE: Profile = {
   name: "Sandip Maity",
   firstName: "Sandip",
   lastName: "Maity",
-  role: "Full Stack Software Engineer",
-  tagline: "Architecting resilient full-stack systems, enterprise ERPs, and real-time collaboration engines.",
-  bio: "Software Engineer with a focus on high-throughput backend services, modern Next.js/React frontends, microservices architecture, and enterprise-grade RBAC security. Currently engineering scalable ERP, HRMS, and CRM platforms at Tedekstra Limited (UK).",
+  role: "Full Stack & AI Engineer",
+  tagline: "Building full-stack systems, enterprise ERPs, and AI features with guardrails.",
+  bio: "Software Engineer with a focus on high-throughput backend services, modern Next.js/React frontends, LLM integration, microservices architecture, and enterprise-grade RBAC security. Currently engineering scalable ERP, HRMS, and CRM platforms at Tedekstra Limited (UK).",
   email: "sandipmaity21052003@gmail.com",
   phone: "+917908729570",
   phoneDisplay: "+91 7908729570",
@@ -92,11 +102,12 @@ export const PROFILE: Profile = {
 export const NAV_ITEMS: NavItem[] = [
   { id: "hero", label: "Overview", index: "00" },
   { id: "about", label: "Philosophy", index: "01" },
-  { id: "projects", label: "Systems & Work", index: "02" },
-  { id: "skills", label: "Stack & Matrix", index: "03" },
-  { id: "experience", label: "Journey", index: "04" },
-  { id: "terminal", label: "Console", index: "05" },
-  { id: "contact", label: "Connect", index: "06" },
+  { id: "ai", label: "AI Engineering", index: "02" },
+  { id: "projects", label: "Systems & Work", index: "03" },
+  { id: "skills", label: "Stack & Matrix", index: "04" },
+  { id: "experience", label: "Journey", index: "05" },
+  { id: "terminal", label: "Console", index: "06" },
+  { id: "contact", label: "Connect", index: "07" },
 ];
 
 export const SKILL_CATEGORIES = [
@@ -106,6 +117,7 @@ export const SKILL_CATEGORIES = [
   "Database",
   "Cloud & DevOps",
   "Security & Auth",
+  "AI & LLM",
 ] as const;
 
 export const SKILLS: SkillItem[] = [
@@ -358,6 +370,68 @@ export const SKILLS: SkillItem[] = [
     description: "HMAC/RSA token signing, refresh token rotation, httpOnly cookie sessions, and CSRF mitigation.",
     highlightIn: "Tangent Tech & SyncSpace",
   },
+
+  // AI & LLM
+  {
+    atomicNumber: 25,
+    symbol: "Cl",
+    name: "Claude Agent SDK",
+    category: "AI & LLM",
+    level: "Proficient",
+    experience: "Personal project",
+    description: "Task-specific models and prompts, budgets and timeouts per call, and clear handling of refusals and rate limits.",
+    highlightIn: "CareerOS",
+  },
+  {
+    atomicNumber: 26,
+    symbol: "Oa",
+    name: "OpenAI-Compatible APIs",
+    category: "AI & LLM",
+    level: "Proficient",
+    experience: "Personal project",
+    description: "Provider-independent chat completions with timeouts, usage logs and a rule-based fallback.",
+    highlightIn: "My-ERP Copilot",
+  },
+  {
+    atomicNumber: 27,
+    symbol: "So",
+    name: "Structured Outputs",
+    category: "AI & LLM",
+    level: "Proficient",
+    experience: "Personal project",
+    description: "JSON Schema responses generated from Zod types and validated again before the application uses them.",
+    highlightIn: "CareerOS",
+  },
+  {
+    atomicNumber: 28,
+    symbol: "Gr",
+    name: "LLM Guardrails",
+    category: "AI & LLM",
+    level: "Proficient",
+    experience: "Personal project",
+    description: "Prompt-injection defences, claim checks against source facts, spending caps and human approval.",
+    highlightIn: "CareerOS, My-ERP Copilot",
+  },
+  {
+    atomicNumber: 29,
+    symbol: "Kr",
+    name: "Knowledge Retrieval",
+    category: "AI & LLM",
+    level: "Proficient",
+    experience: "Personal project",
+    description: "Document chunking and keyword retrieval that respects tenant and role access and returns its sources.",
+    highlightIn: "My-ERP Copilot",
+  },
+  {
+    atomicNumber: 30,
+    symbol: "Mc",
+    name: "Claude Code & MCP",
+    category: "AI & LLM",
+    level: "Proficient",
+    experience: "Daily workflow",
+    description: "Coding agents connected to MCP tools, guided by shared engineering skills, standards and approval steps.",
+    highlightIn: "Development workflow",
+  },
 ];
 
 export const PROJECTS: ProjectItem[] = [
@@ -469,6 +543,89 @@ export const PROJECTS: ProjectItem[] = [
   },
 ];
 
+export const AI_PROJECTS: AiProjectItem[] = [
+  {
+    id: "careeros",
+    title: "CareerOS",
+    kicker: "AI job-application assistant, 2026",
+    description:
+      "Reads job listings, compares them with a verified career history, and drafts a tailored resume and cover letter. Nothing is sent without the owner's approval.",
+    steps: [
+      {
+        title: "Match the model to the task",
+        detail:
+          "Claude Haiku extracts requirements, Sonnet scores the match, and Opus writes the documents.",
+      },
+      {
+        title: "Accept only typed answers",
+        detail:
+          "Every response must fit a closed JSON schema and is validated again with Zod before it is used.",
+      },
+      {
+        title: "Check claims in code",
+        detail:
+          "Quotes must appear word for word in the listing. Numbers, skills and job titles must trace back to a stored fact.",
+      },
+      {
+        title: "Assume the input is hostile",
+        detail:
+          "The model has no tools, runs in an isolated container, and can reach only the Claude API. Text in a listing is treated as data, never as instructions.",
+      },
+      {
+        title: "Cap the cost up front",
+        detail:
+          "Each call reserves its maximum cost before it starts, so the daily limit holds during parallel calls and crashes.",
+      },
+    ],
+    techStack: ["Claude Agent SDK", "TypeScript", "NestJS", "Next.js", "PostgreSQL", "Docker"],
+    status: "Private build, in development. Automated tests run against a simulated model.",
+  },
+  {
+    id: "my-erp-ai",
+    title: "My-ERP Copilot",
+    kicker: "AI layer for a multi-tenant ERP, 2026",
+    description:
+      "Lets staff ask about stock, invoices and approvals in plain language, without giving the model direct access to the database.",
+    steps: [
+      {
+        title: "Permissions come first",
+        detail:
+          "The server fetches only data the signed-in user may see, then passes that verified context to the model.",
+      },
+      {
+        title: "No generated SQL",
+        detail:
+          "Report requests map to a fixed list of parameterised reports, each with its own access check.",
+      },
+      {
+        title: "Search with sources",
+        detail:
+          "Knowledge search respects tenant and role access, and returns the passages behind each result.",
+      },
+      {
+        title: "Works without a model",
+        detail:
+          "It connects to any OpenAI-compatible provider, and falls back to rule-based answers if that provider is unavailable.",
+      },
+    ],
+    techStack: ["OpenAI-compatible APIs", "NestJS", "PostgreSQL", "Prisma", "Next.js"],
+    status: "Private build. Offline mode is tested; live model answers are still to be tested.",
+  },
+];
+
+export const AI_PRACTICE: { title: string; detail: string }[] = [
+  {
+    title: "LLM integration at work",
+    detail:
+      "At Tangent Tech Solutions I integrated LLM pipelines for document parsing and data classification into full-stack services.",
+  },
+  {
+    title: "AI-assisted development",
+    detail:
+      "I use Claude Code with MCP tools and a shared library of engineering skills and standards. Tests, type checks and review decide what ships.",
+  },
+];
+
 export const EXPERIENCES: ExperienceItem[] = [
   {
     id: "tedekstra",
@@ -538,9 +695,10 @@ export const EXPERIENCES: ExperienceItem[] = [
 ];
 
 export const TERMINAL_COMMANDS: Record<string, string> = {
-  help: "Available commands:\n  • about       - Read engineering philosophy & bio\n  • skills      - View full technical stack breakdown\n  • projects    - View flagship enterprise & real-time projects\n  • exp         - View career timeline & companies\n  • contact     - Display direct contact channels\n  • resume      - Download official PDF resume\n  • clear       - Clear terminal output\n  • status      - Check engineer status & availability",
-  about: `Sandip Maity — Full Stack Software Engineer\nLocation: West Bengal, India\nCurrent: Software Engineer (Remote) @ Tedekstra Limited (Liverpool, UK)\nFocus: High-concurrency systems, Next.js, React, NestJS, Node.js, MongoDB, WebSockets, RBAC.`,
-  skills: `FRONTEND: Next.js, React.js, TypeScript, JavaScript, Tailwind CSS, Bootstrap, HTML5, CSS3, WebSockets.\nBACKEND:  Node.js, Express.js, NestJS, REST APIs, WebSockets, Firebase.\nDATABASE: MongoDB, MySQL, Prisma ORM.\nDEVOPS:   Docker, Nginx, Linux, Git, GitHub Actions, CI/CD.\nSECURITY: RBAC, Microsoft Entra ID (Azure AD), JWT Authentication.`,
+  help: "Available commands:\n  • about       - Read engineering philosophy & bio\n  • skills      - View full technical stack breakdown\n  • ai          - View AI engineering work\n  • projects    - View flagship enterprise & real-time projects\n  • exp         - View career timeline & companies\n  • contact     - Display direct contact channels\n  • resume      - Download official PDF resume\n  • clear       - Clear terminal output\n  • status      - Check engineer status & availability",
+  about: `Sandip Maity — Full Stack & AI Engineer\nLocation: West Bengal, India\nCurrent: Software Engineer (Remote) @ Tedekstra Limited (Liverpool, UK)\nFocus: High-concurrency systems, LLM integration,Next.js, React, NestJS, Node.js, MongoDB, WebSockets, RBAC.`,
+  skills: `FRONTEND: Next.js, React.js, TypeScript, JavaScript, Tailwind CSS, Bootstrap, HTML5, CSS3, WebSockets.\nBACKEND:  Node.js, Express.js, NestJS, REST APIs, WebSockets, Firebase.\nDATABASE: MongoDB, MySQL, Prisma ORM.\nDEVOPS:   Docker, Nginx, Linux, Git, GitHub Actions, CI/CD.\nSECURITY: RBAC, Microsoft Entra ID (Azure AD), JWT Authentication.\nAI:       Claude Agent SDK, OpenAI-compatible APIs, Structured Outputs, Guardrails, Retrieval, MCP.`,
+  ai: `1. CareerOS        - Job-application assistant on the Claude Agent SDK, with code-checked claims and human approval.\n2. My-ERP Copilot  - Permission-checked ERP assistant for OpenAI-compatible models. No generated SQL.\n3. Tangent Tech    - LLM pipelines for document parsing and data classification.\n4. Daily workflow  - Claude Code, MCP tools and shared engineering skills.`,
   projects: `1. SyncSpace       - Real-time collaborative workspace with WebSockets & Next.js.\n2. PeopleOS        - HR & workforce management engine with granular RBAC & MongoDB.\n3. Tedekstra ERP   - Enterprise ERP/HRMS microservices deployed in the UK.\n4. Tangent APIs    - Secure REST microservices & LLM integration pipeline.`,
   exp: `[2025 - Present] Software Engineer @ Tedekstra Limited (Liverpool, UK - Remote)\n[2024 - 2025]    Jr. Software Engineer @ Tangent Tech Solutions (Kolkata - Remote)\n[2021 - 2025]    B.Tech in CSE @ Gargi Memorial Institute of Technology (MAKAUT)`,
   contact: `Email:    sandipmaity21052003@gmail.com\nPhone:    +91 7908729570\nGitHub:   https://github.com/San-Dip-Maity\nLinkedIn: https://linkedin.com/in/sandip-maity`,

@@ -52,11 +52,14 @@ const jetbrainsMono = localFont({
 export const metadata: Metadata = {
   metadataBase: new URL("https://sandipmaity.dev"),
   title: `${PROFILE.name} — ${PROFILE.role}`,
-  description: `${PROFILE.name} is a ${PROFILE.role} specializing in scalable ERP, HRMS, and CRM platforms, real-time collaboration engines, and robust RBAC architectures.`,
+  description: `${PROFILE.name} is a ${PROFILE.role} specializing in scalable ERP, HRMS, and CRM platforms, LLM integration, real-time collaboration engines, and robust RBAC architectures.`,
   keywords: [
     "Sandip Maity",
     "Software Engineer",
     "Full Stack Engineer",
+    "AI Engineer",
+    "LLM Integration",
+    "Claude Agent SDK",
     "Next.js Developer",
     "React",
     "NestJS",

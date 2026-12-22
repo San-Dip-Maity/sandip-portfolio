@@ -6,6 +6,7 @@ import { SmoothScrollProvider } from "@/lib/scroll";
 import { Navigation } from "@/components/Navigation";
 import { Hero } from "@/components/hero/Hero";
 import { About } from "@/components/sections/About";
+import { AiEngineering } from "@/components/sections/AiEngineering";
 import { FeaturedProjects } from "@/components/sections/FeaturedProjects";
 import { SkillsMatrix } from "@/components/sections/SkillsMatrix";
 import { ExperienceTimeline } from "@/components/sections/ExperienceTimeline";
@@ -72,6 +73,9 @@ export function App() {
 
           {/* About Section with Physics Pendulum ID Lanyard */}
           <About />
+
+          {/* AI Engineering Work */}
+          <AiEngineering />
 
           {/* Projects with Desktop Horizontal Folding Accordion */}
           <FeaturedProjects />

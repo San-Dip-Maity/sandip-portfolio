@@ -39,7 +39,7 @@ export function FeaturedProjects() {
         <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6">
           <div className="max-w-3xl">
             <div className="section-tag">
-              <span>02</span>
+              <span>03</span>
               <span>—</span>
               <span>Production Systems</span>
             </div>

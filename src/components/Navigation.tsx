@@ -27,8 +27,9 @@ export function Navigation({ onOpen3D }: NavigationProps) {
   const navLinks = [
     { id: "hero", label: "Home" },
     { id: "about", label: "About" },
+    { id: "ai", label: "AI" },
     { id: "projects", label: "Work (04)" },
-    { id: "skills", label: "Stack (24)" },
+    { id: "skills", label: "Stack (30)" },
     { id: "experience", label: "Journey" },
     { id: "contact", label: "Contact" },
   ];
@@ -119,7 +120,7 @@ export function Navigation({ onOpen3D }: NavigationProps) {
           </button>
 
           {/* Desktop Nav Items */}
-          <nav className="hidden md:flex items-center gap-6 lg:gap-8 text-xs font-telemetry uppercase tracking-wider">
+          <nav className="hidden lg:flex items-center gap-5 xl:gap-8 whitespace-nowrap text-xs font-telemetry uppercase tracking-wider">
             {navLinks.map((link) => {
               const isActive = activeSection === link.id;
               return (
@@ -139,7 +140,7 @@ export function Navigation({ onOpen3D }: NavigationProps) {
           </nav>
 
           {/* Right Action Utilities */}
-          <div className="hidden sm:flex items-center gap-3">
+          <div className="hidden lg:flex items-center gap-3">
 
             {/* Theme Toggle */}
             <button
@@ -174,7 +175,7 @@ export function Navigation({ onOpen3D }: NavigationProps) {
           </div>
 
           {/* Mobile Menu Hamburger */}
-          <div className="flex sm:hidden items-center gap-2">
+          <div className="flex lg:hidden items-center gap-2">
             <button
               onClick={toggleTheme}
               aria-label="Toggle theme"
