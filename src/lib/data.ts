@@ -468,14 +468,14 @@ export const PROJECTS: ProjectItem[] = [
       },
     ],
     techStack: ["NestJS", "Next.js", "TypeScript", "PostgreSQL", "Prisma", "Turborepo", "Docker"],
-    liveUrl: "https://my-erp-pi.vercel.app",
-    liveLabel: "See the product page",
+    liveUrl: "https://my-erp-pi.vercel.app/login?demo=1",
+    liveLabel: "Open the live demo",
     image: {
       src: "/projects/my-erp.webp",
       alt: "My-ERP overview screen with cash, receivables, payables and a six-month revenue and expense chart",
     },
     status:
-      "Works end to end locally, with integration and browser tests. The product page is online, but sign-in is not, because the API is not hosted yet.",
+      "Live. Pick a demo role to look around a sample company, no account needed. The demo is shared, so use made-up data.",
   },
   {
     id: "syncspace",
