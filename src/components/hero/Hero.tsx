@@ -161,7 +161,7 @@ export function Hero({ onOpen3D }: HeroProps) {
                       {PROFILE.name}
                     </span>
                     <span className="block text-[10px] font-telemetry text-[var(--text-muted)] truncate">
-                      Full Stack Architect
+                      {PROFILE.role}
                     </span>
                   </div>
                 </div>
@@ -192,7 +192,7 @@ export function Hero({ onOpen3D }: HeroProps) {
         <span>LOC: WEST BENGAL, INDIA [22.9868° N, 87.8550° E]</span>
         <span className="flex items-center gap-2">
           <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
-          <span>ENTERPRISE SYSTEMS READY</span>
+          <span>REMOTE, UK AND INDIA</span>
         </span>
       </div>
     </section>

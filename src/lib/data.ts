@@ -41,18 +41,15 @@ export interface ProjectItem {
   index: string;
   title: string;
   kicker: string;
-  category: string;
   period: string;
-  role: string;
-  summary: string;
   description: string;
-  architectureHighlights: string[];
-  metrics: { label: string; value: string }[];
+  decisions: { title: string; detail: string }[];
   techStack: string[];
   githubUrl?: string;
   liveUrl?: string;
-  featured: boolean;
-  type: 'collaborative' | 'enterprise-hrms' | 'erp-microservices' | 'api-gateway';
+  liveLabel?: string;
+  image?: { src: string; alt: string };
+  status?: string;
 }
 
 export interface AiProjectItem {
@@ -84,7 +81,7 @@ export const PROFILE: Profile = {
   lastName: "Maity",
   role: "Full Stack & AI Engineer",
   tagline: "Building full-stack systems, enterprise ERPs, and AI features with guardrails.",
-  bio: "Software Engineer with a focus on high-throughput backend services, modern Next.js/React frontends, LLM integration, microservices architecture, and enterprise-grade RBAC security. Currently engineering scalable ERP, HRMS, and CRM platforms at Tedekstra Limited (UK).",
+  bio: "Software Engineer working on Next.js and React frontends, NestJS services, role-based access control and LLM integration. Currently building ERP, HRMS and CRM systems at Tedekstra Limited (UK).",
   email: "sandipmaity21052003@gmail.com",
   phone: "+917908729570",
   phoneDisplay: "+91 7908729570",
@@ -222,7 +219,7 @@ export const SKILLS: SkillItem[] = [
     level: "Expert",
     experience: "Production",
     description: "Middleware pipelines, RESTful routing, input validation sanitizers, rate limiting, and error boundaries.",
-    highlightIn: "PeopleOS API, Tangent Tech Services",
+    highlightIn: "Tangent Tech services",
   },
   {
     atomicNumber: 11,
@@ -274,7 +271,17 @@ export const SKILLS: SkillItem[] = [
     level: "Expert",
     experience: "Production",
     description: "Aggregation pipelines, complex indexing, multi-tenant database partitioning, and document optimization.",
-    highlightIn: "PeopleOS, Tedekstra ERP",
+    highlightIn: "Tedekstra ERP, HRMS and CRM",
+  },
+  {
+    atomicNumber: 31,
+    symbol: "Pg",
+    name: "PostgreSQL",
+    category: "Database",
+    level: "Advanced",
+    experience: "Personal projects",
+    description: "Relational modelling, transactions, row locks, row-level security and versioned migrations.",
+    highlightIn: "My-ERP, SyncSpace, PeopleOS",
   },
   {
     atomicNumber: 16,
@@ -294,7 +301,7 @@ export const SKILLS: SkillItem[] = [
     level: "Advanced",
     experience: "Production",
     description: "Type-safe database client generation, automated schema migrations, relation queries, and connection pools.",
-    highlightIn: "PeopleOS Schema Pipeline",
+    highlightIn: "My-ERP, SyncSpace, PeopleOS",
   },
 
   // Cloud & DevOps
@@ -436,110 +443,148 @@ export const SKILLS: SkillItem[] = [
 
 export const PROJECTS: ProjectItem[] = [
   {
-    id: "syncspace",
+    id: "my-erp",
     index: "01",
+    title: "My-ERP",
+    kicker: "ERP for small Indian companies",
+    period: "2026",
+    description:
+      "Purchasing, stock, sales, production and payroll on one double-entry ledger. Each step posts its own balanced entry, so nobody retypes figures into the accounts.",
+    decisions: [
+      {
+        title: "Tenant isolation in the database",
+        detail:
+          "PostgreSQL row-level security limits every query to one company, in addition to the checks in the application code.",
+      },
+      {
+        title: "Safe under retries and double clicks",
+        detail:
+          "Idempotency keys stop a repeated request from posting twice. Row locks stop two people from approving or shipping the same document at once.",
+      },
+      {
+        title: "Controls that say no",
+        detail:
+          "Nobody can approve their own purchase order, and a supplier bill is blocked until the goods have arrived.",
+      },
+    ],
+    techStack: ["NestJS", "Next.js", "TypeScript", "PostgreSQL", "Prisma", "Turborepo", "Docker"],
+    liveUrl: "https://my-erp-pi.vercel.app",
+    liveLabel: "See the product page",
+    image: {
+      src: "/projects/my-erp.webp",
+      alt: "My-ERP overview screen with cash, receivables, payables and a six-month revenue and expense chart",
+    },
+    status:
+      "Works end to end locally, with integration and browser tests. The product page is online, but sign-in is not, because the API is not hosted yet.",
+  },
+  {
+    id: "syncspace",
+    index: "02",
     title: "SyncSpace",
-    kicker: "Real-Time Collaborative Workspace",
-    category: "Full Stack & WebSockets",
-    period: "2025",
-    role: "Lead Full Stack Architect",
-    summary: "High-performance collaborative workspace enabling real-time document editing, synchronized canvases, and presence tracking across distributed teams.",
-    description: "Architected and built an end-to-end real-time collaboration ecosystem. SyncSpace pairs Next.js 15 and React with a low-latency Node.js WebSocket engine, enabling concurrent multi-user document authoring, conflict-free synchronizations, instant cursor broadcasting, and low-overhead message batching.",
-    architectureHighlights: [
-      "Sub-40ms WebSocket synchronization pipeline with automatic reconnection backoff.",
-      "Optimistic UI updates with conflict resolution for concurrent multi-client edits.",
-      "Live active presence indicator showing real-time remote user focus and cursors.",
-      "Modular state machine isolating document changes from audio/message streaming channels."
+    kicker: "Real-time document editor",
+    period: "2026",
+    description:
+      "Several people edit the same document at once and see each other's cursors. It also has comments, share links, document roles and version history.",
+    decisions: [
+      {
+        title: "Merge edits instead of locking",
+        detail:
+          "Documents are Yjs CRDTs, so simultaneous edits from different people combine into the same result for everyone.",
+      },
+      {
+        title: "A separate WebSocket server",
+        detail:
+          "Vercel functions cannot hold long-lived connections, so live editing runs on its own Node.js server that checks access before it joins anyone to a document.",
+      },
+      {
+        title: "Store changes, then compact",
+        detail:
+          "Each edit is saved as a small binary update. The server regularly merges them into one snapshot to keep loading fast.",
+      },
     ],
-    metrics: [
-      { label: "Sync Latency", value: "< 40ms" },
-      { label: "Concurrency", value: "Multi-user" },
-      { label: "Architecture", value: "Event-Driven" }
-    ],
-    techStack: ["Next.js", "React.js", "TypeScript", "Tailwind CSS", "Node.js", "WebSockets"],
-    githubUrl: "https://github.com/San-Dip-Maity",
-    liveUrl: "https://github.com/San-Dip-Maity",
-    featured: true,
-    type: "collaborative",
+    techStack: ["Next.js", "TypeScript", "Node.js", "WebSockets", "Yjs", "PostgreSQL", "Prisma"],
+    githubUrl: "https://github.com/San-Dip-Maity/SyncSpace",
+    liveUrl: "https://sync-space-indol-one.vercel.app",
+    image: {
+      src: "/projects/syncspace.webp",
+      alt: "SyncSpace editor showing a document with another user's named cursor in the text",
+    },
+    status:
+      "Live. The free realtime server sleeps when idle, so the first connection can take about a minute.",
   },
   {
     id: "peopleos",
-    index: "02",
-    title: "PeopleOS",
-    kicker: "HR & Workforce Management Platform",
-    category: "Enterprise System & RBAC",
-    period: "2024 – 2025",
-    role: "Systems Architect & Developer",
-    summary: "Enterprise workforce operations engine featuring multi-tier RBAC, automated leave/payroll analytics, and tenant-isolated data architectures.",
-    description: "Engineered an end-to-end workforce management and employee operations system. Built with Next.js, Node.js, Express, MongoDB, and Prisma ORM, PeopleOS solves complex enterprise personnel scheduling, hierarchical role permissions, departmental dashboards, and automated audit trails.",
-    architectureHighlights: [
-      "Dynamic Role-Based Access Control (RBAC) supporting Super Admin, HR Manager, and Staff tiers.",
-      "High-performance MongoDB aggregation pipelines computing real-time organizational KPIs.",
-      "Type-safe data persistence layer leveraging Prisma ORM and automated schema migrations.",
-      "Secure enterprise session management with token rotation and audit trail logging."
-    ],
-    metrics: [
-      { label: "Role Tiers", value: "Granular RBAC" },
-      { label: "Data Safety", value: "Tenant-Isolated" },
-      { label: "Stack", value: "Prisma + Mongo" }
-    ],
-    techStack: ["Next.js", "React.js", "TypeScript", "Node.js", "Express.js", "MongoDB", "Prisma"],
-    githubUrl: "https://github.com/San-Dip-Maity",
-    liveUrl: "https://github.com/San-Dip-Maity",
-    featured: true,
-    type: "enterprise-hrms",
-  },
-  {
-    id: "tedekstra-erp",
     index: "03",
-    title: "Enterprise ERP & CRM Core",
-    kicker: "UK Enterprise Platform",
-    category: "Distributed Architecture",
-    period: "May 2025 – Present",
-    role: "Software Engineer",
-    summary: "Mission-critical enterprise resource planning and customer relationship management systems for Tedekstra Limited (Liverpool, UK).",
-    description: "Core contributor to Tedekstra's high-scale ERP, HRMS, and CRM software infrastructure. Implemented modular NestJS backend services and Next.js frontends within Agile sprint cadences. Spearheaded automated containerized deployment pipelines, code review standards, and comprehensive integration testing.",
-    architectureHighlights: [
-      "Engineered microservices in NestJS and Node.js decoupling customer relationship and ERP workflows.",
-      "Optimized complex database queries across MongoDB collections, reducing report generation times.",
-      "Integrated CI/CD workflows and Docker/Nginx containerization for zero-downtime releases.",
-      "Implemented enterprise identity policies and secure REST endpoints compliant with strict UK data standards."
+    title: "PeopleOS",
+    kicker: "Multi-tenant HR platform",
+    period: "2026",
+    description:
+      "Employee records, attendance, leave, payroll runs, recruitment and approvals for several organizations on one deployment.",
+    decisions: [
+      {
+        title: "The tenant comes from the session",
+        detail:
+          "Requests never choose their own organization, so changing an ID in a URL does not reach another company's records.",
+      },
+      {
+        title: "Denied by default",
+        detail:
+          "Six roles map to explicit permissions, and every API route names the one it needs.",
+      },
+      {
+        title: "One approval queue",
+        detail:
+          "Leave, attendance corrections and timesheets share a queue. A decision updates the original record in the same transaction.",
+      },
     ],
-    metrics: [
-      { label: "Availability", value: "99.9% Uptime" },
-      { label: "Deployments", value: "Automated CI/CD" },
-      { label: "Scope", value: "ERP + HRMS + CRM" }
-    ],
-    techStack: ["Next.js", "React", "NestJS", "Node.js", "MongoDB", "Docker", "Nginx"],
-    githubUrl: "https://github.com/San-Dip-Maity",
-    featured: true,
-    type: "erp-microservices",
+    techStack: ["Next.js", "TypeScript", "PostgreSQL", "Prisma", "Zod", "Tailwind CSS", "GitHub Actions"],
+    githubUrl: "https://github.com/San-Dip-Maity/People-Os",
+    liveUrl: "https://people-os-opal.vercel.app",
+    image: {
+      src: "/projects/peopleos.webp",
+      alt: "PeopleOS dashboard with headcount, attendance, payroll status and a list of pending approvals",
+    },
+    status: "Live. Create an organization with made-up data to look around.",
   },
   {
-    id: "tangent-microservices",
+    id: "tedekstra",
     index: "04",
-    title: "Secure Microservices & REST Engine",
-    kicker: "Cloud & LLM Integration",
-    category: "Backend & Microservices",
+    title: "ERP, HRMS and CRM at Tedekstra",
+    kicker: "Client work, UK",
+    period: "May 2025 – Present",
+    description:
+      "I develop and maintain business systems for UK clients with Next.js, NestJS and MongoDB, in a team split between the UK and India. The code is private.",
+    decisions: [
+      {
+        title: "What I work on",
+        detail: "Database query performance, multi-tenant data isolation, and features across ERP, HRMS and CRM.",
+      },
+      {
+        title: "How we ship",
+        detail: "Unit and integration tests, code review, and releases through CI/CD pipelines.",
+      },
+    ],
+    techStack: ["Next.js", "NestJS", "Node.js", "MongoDB", "Docker", "Nginx"],
+  },
+  {
+    id: "tangent",
+    index: "05",
+    title: "APIs and LLM features at Tangent Tech",
+    kicker: "Client work, India",
     period: "Aug 2024 – Apr 2025",
-    role: "Jr. Software Engineer",
-    summary: "Full-stack application services with secure JWT authentication, LLM prompt orchestration, and microservice architectures.",
-    description: "Developed and maintained full-stack production services at Tangent Tech Solutions. Designed modular RESTful microservices featuring hardened JWT authentication, stateless session validation, and intelligent LLM integration pipelines that automated customer data processing.",
-    architectureHighlights: [
-      "Architected RESTful microservices with strict separation between authentication and data ingestion.",
-      "Integrated LLM pipelines to streamline automated document parsing and smart data classification.",
-      "Configured secure JWT signing routines and rate limiters to defend against API abuse.",
-      "Collaborated on agile cross-functional sprints delivering customer-facing portals on schedule."
+    description:
+      "I built full-stack applications from design to deployment with React, Node.js and MongoDB. The code is private.",
+    decisions: [
+      {
+        title: "What I worked on",
+        detail: "REST APIs and microservices with JWT authentication, and responsive React interfaces.",
+      },
+      {
+        title: "LLM integration",
+        detail: "Pipelines for document parsing and data classification inside full-stack services.",
+      },
     ],
-    metrics: [
-      { label: "Security", value: "JWT + Rate Limit" },
-      { label: "AI Feature", value: "LLM Pipeline" },
-      { label: "Latency", value: "Sub-100ms API" }
-    ],
-    techStack: ["Next.js", "React", "NestJS", "Node.js", "MongoDB", "REST APIs", "LLM Integration"],
-    githubUrl: "https://github.com/San-Dip-Maity",
-    featured: false,
-    type: "api-gateway",
+    techStack: ["React", "Node.js", "NestJS", "MongoDB", "REST APIs", "LLM integration"],
   },
 ];
 
@@ -696,12 +741,12 @@ export const EXPERIENCES: ExperienceItem[] = [
 
 export const TERMINAL_COMMANDS: Record<string, string> = {
   help: "Available commands:\n  • about       - Read engineering philosophy & bio\n  • skills      - View full technical stack breakdown\n  • ai          - View AI engineering work\n  • projects    - View flagship enterprise & real-time projects\n  • exp         - View career timeline & companies\n  • contact     - Display direct contact channels\n  • resume      - Download official PDF resume\n  • clear       - Clear terminal output\n  • status      - Check engineer status & availability",
-  about: `Sandip Maity — Full Stack & AI Engineer\nLocation: West Bengal, India\nCurrent: Software Engineer (Remote) @ Tedekstra Limited (Liverpool, UK)\nFocus: High-concurrency systems, LLM integration,Next.js, React, NestJS, Node.js, MongoDB, WebSockets, RBAC.`,
-  skills: `FRONTEND: Next.js, React.js, TypeScript, JavaScript, Tailwind CSS, Bootstrap, HTML5, CSS3, WebSockets.\nBACKEND:  Node.js, Express.js, NestJS, REST APIs, WebSockets, Firebase.\nDATABASE: MongoDB, MySQL, Prisma ORM.\nDEVOPS:   Docker, Nginx, Linux, Git, GitHub Actions, CI/CD.\nSECURITY: RBAC, Microsoft Entra ID (Azure AD), JWT Authentication.\nAI:       Claude Agent SDK, OpenAI-compatible APIs, Structured Outputs, Guardrails, Retrieval, MCP.`,
+  about: `Sandip Maity — Full Stack & AI Engineer\nLocation: West Bengal, India\nCurrent: Software Engineer (Remote) @ Tedekstra Limited (Liverpool, UK)\nFocus: Business systems, LLM integration, Next.js, React, NestJS, Node.js, MongoDB, WebSockets, RBAC.`,
+  skills: `FRONTEND: Next.js, React.js, TypeScript, JavaScript, Tailwind CSS, Bootstrap, HTML5, CSS3, WebSockets.\nBACKEND:  Node.js, Express.js, NestJS, REST APIs, WebSockets, Firebase.\nDATABASE: PostgreSQL, MongoDB, MySQL, Prisma ORM.\nDEVOPS:   Docker, Nginx, Linux, Git, GitHub Actions, CI/CD.\nSECURITY: RBAC, Microsoft Entra ID (Azure AD), JWT Authentication.\nAI:       Claude Agent SDK, OpenAI-compatible APIs, Structured Outputs, Guardrails, Retrieval, MCP.`,
   ai: `1. CareerOS        - Job-application assistant on the Claude Agent SDK, with code-checked claims and human approval.\n2. My-ERP Copilot  - Permission-checked ERP assistant for OpenAI-compatible models. No generated SQL.\n3. Tangent Tech    - LLM pipelines for document parsing and data classification.\n4. Daily workflow  - Claude Code, MCP tools and shared engineering skills.`,
-  projects: `1. SyncSpace       - Real-time collaborative workspace with WebSockets & Next.js.\n2. PeopleOS        - HR & workforce management engine with granular RBAC & MongoDB.\n3. Tedekstra ERP   - Enterprise ERP/HRMS microservices deployed in the UK.\n4. Tangent APIs    - Secure REST microservices & LLM integration pipeline.`,
+  projects: `1. My-ERP          - Multi-tenant ERP on one double-entry ledger (NestJS, PostgreSQL).\n2. SyncSpace       - Real-time document editor (Yjs, WebSockets).\n3. PeopleOS        - Multi-tenant HR platform (Next.js, Prisma, PostgreSQL).\n4. Tedekstra       - ERP, HRMS and CRM systems for UK clients.\n5. Tangent Tech    - REST APIs, JWT authentication and LLM pipelines.`,
   exp: `[2025 - Present] Software Engineer @ Tedekstra Limited (Liverpool, UK - Remote)\n[2024 - 2025]    Jr. Software Engineer @ Tangent Tech Solutions (Kolkata - Remote)\n[2021 - 2025]    B.Tech in CSE @ Gargi Memorial Institute of Technology (MAKAUT)`,
-  contact: `Email:    sandipmaity21052003@gmail.com\nPhone:    +91 7908729570\nGitHub:   https://github.com/San-Dip-Maity\nLinkedIn: https://linkedin.com/in/sandip-maity`,
-  status: `STATUS: ONLINE & ACTIVE\nAVAILABILITY: Open for senior engineering opportunities & contract consulting.\nLOCAL TIME: IST (UTC+5:30) / Liverpool Sync (UTC+0)`,
+  contact: `Email:    sandipmaity21052003@gmail.com\nPhone:    +91 7908729570\nGitHub:   https://github.com/San-Dip-Maity\nLinkedIn: https://linkedin.com/in/sandipmaity21`,
+  status: `STATUS: ONLINE & ACTIVE\nAVAILABILITY: Open to full-stack roles, remote first.\nLOCAL TIME: IST (UTC+5:30) / Liverpool Sync (UTC+0)`,
 };
 

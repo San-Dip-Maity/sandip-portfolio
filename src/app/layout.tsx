@@ -50,9 +50,9 @@ const jetbrainsMono = localFont({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://sandipmaity.dev"),
+  metadataBase: new URL("https://sandip-portfolio-beige.vercel.app"),
   title: `${PROFILE.name} — ${PROFILE.role}`,
-  description: `${PROFILE.name} is a ${PROFILE.role} specializing in scalable ERP, HRMS, and CRM platforms, LLM integration, real-time collaboration engines, and robust RBAC architectures.`,
+  description: `${PROFILE.name} is a ${PROFILE.role} building ERP, HRMS and CRM systems, real-time collaboration and LLM features with Next.js, NestJS and PostgreSQL.`,
   keywords: [
     "Sandip Maity",
     "Software Engineer",
@@ -74,21 +74,18 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     locale: "en_US",
-    url: "https://sandipmaity.dev",
+    url: "/",
     title: `${PROFILE.name} — ${PROFILE.role}`,
     description: PROFILE.tagline,
     siteName: `${PROFILE.name} Portfolio`,
     images: [
       {
         url: "/sandip.jpg",
-        width: 1200,
-        height: 1200,
+        width: 1254,
+        height: 1254,
         alt: PROFILE.name,
       },
     ],
-  },
-  icons: {
-    icon: "/favicon.ico",
   },
 };
 

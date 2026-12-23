@@ -28,8 +28,8 @@ export function Navigation({ onOpen3D }: NavigationProps) {
     { id: "hero", label: "Home" },
     { id: "about", label: "About" },
     { id: "ai", label: "AI" },
-    { id: "projects", label: "Work (04)" },
-    { id: "skills", label: "Stack (30)" },
+    { id: "projects", label: "Work" },
+    { id: "skills", label: "Stack" },
     { id: "experience", label: "Journey" },
     { id: "contact", label: "Contact" },
   ];

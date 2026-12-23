@@ -1,6 +1,6 @@
 # Sandip Maity — Personal Portfolio
 
-> A distinctive, high-craft personal portfolio built for **Sandip Maity** (Full Stack Software Engineer). Designed with Next.js 15 (App Router), React 19, TypeScript, Tailwind CSS v4, and Lenis smooth scrolling.
+> Personal portfolio of Sandip Maity, full-stack software engineer.
 
 [![Next.js](https://img.shields.io/badge/Next.js-15-black?style=flat-square&logo=next.js)](https://nextjs.org/)
 [![React](https://img.shields.io/badge/React-19-black?style=flat-square&logo=react)](https://react.dev/)
@@ -9,20 +9,13 @@
 
 ---
 
-## 1. Overview & Architecture
+## 1. Overview
 
-This portfolio is an authentic, production-grade showcase engineered specifically for **Sandip Maity**, highlighting his full-stack engineering background across UK and Indian enterprise platforms (Tedekstra Limited UK, Tangent Tech Solutions).
+The site presents three products (My-ERP, SyncSpace and PeopleOS), client work, AI engineering work and a career timeline.
 
-### Core Features
-- **Modern Cyber-Obsidian & Editorial Typography**: Precision sans (`Inter Tight`), editorial display serifs (`Instrument Serif`), and monospace telemetry (`JetBrains Mono`).
-- **Interactive System Architecture & Live Prototypes**:
-  - **SyncSpace**: Real-time collaborative workspace with simulated multi-user WebSockets and optimistic conflict resolution.
-  - **PeopleOS**: Enterprise HR & workforce management engine featuring an interactive RBAC role simulator (`Super Admin`, `HR Manager`, `Employee`).
-  - **Tedekstra ERP & CRM**: Microservices topology, containerization, and data isolation.
-- **The Periodic Table of My Stack**: Interactive elemental matrix covering Frontend, Backend, Database, Cloud & DevOps, and Security & Auth with an element inspector panel.
-- **Chronological Path**: Animated drawing spine timeline tracking professional experience and academic milestones.
-- **Developer CLI Terminal**: Interactive shell (`sandip@production-core:~$`) supporting commands like `help`, `skills`, `projects`, `exp`, `contact`, `status`, and `resume`.
-- **Direct Channels Hub**: 1-click email copy, interactive message composer, live dual-timezone clocks (IST & UK), and resume download.
+- All content lives in [`src/lib/data.ts`](src/lib/data.ts), so text changes do not touch components.
+- Project screenshots are in `public/projects/` and come from the running apps.
+- The build is a static export with light and dark themes, an interactive terminal and a resume download.
 
 ---
 
@@ -72,7 +65,7 @@ sandip-portfolio/
 │   │   │   └── Hero.tsx      # Split hero, availability badge, live timezones
 │   │   ├── sections/
 │   │   │   ├── About.tsx     # Architectural philosophy & 4 core pillars
-│   │   │   ├── FeaturedProjects.tsx # Deep dives + live interactive simulators
+│   │   │   ├── FeaturedProjects.tsx # Project case studies with screenshots
 │   │   │   ├── SkillsMatrix.tsx     # Periodic table & element inspector
 │   │   │   ├── ExperienceTimeline.tsx # Chronological drawing spine
 │   │   │   └── ContactSection.tsx   # Direct channels, timezones & mail composer

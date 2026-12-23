@@ -55,17 +55,9 @@ export function Footer() {
         {/* Bottom Credits */}
         <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-[11px] text-[var(--text-muted)]">
           <p>
-            © {new Date().getFullYear()} {PROFILE.name}. Crafted with Next.js 15, React 19, TypeScript, Three.js &amp; Tailwind CSS.
+            © {new Date().getFullYear()} {PROFILE.name}. Built with Next.js, TypeScript and Tailwind CSS.
           </p>
 
-          <div className="flex items-center gap-4">
-            <span className="flex items-center gap-1 text-emerald-500 font-semibold">
-              <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
-              All Systems Operational
-            </span>
-            <span>•</span>
-            <span className="text-[var(--text-muted)]">Three.js WebGL Active</span>
-          </div>
         </div>
       </div>
     </footer>

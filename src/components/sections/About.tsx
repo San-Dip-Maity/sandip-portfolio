@@ -29,6 +29,8 @@ export function About() {
   const idleTimeRef = useRef(0);
 
   useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
     let lastTime = performance.now();
 
     const loop = (time: number) => {
@@ -81,28 +83,28 @@ export function About() {
       icon: <ShieldCheck className="w-5 h-5 text-[var(--accent-cyan)]" />,
       title: "Enterprise Multi-Tenancy & RBAC",
       description:
-        "Architecting strict role-based access control hierarchies (Super Admin, HR Manager, Staff) with zero cross-tenant leakage, Microsoft Entra ID (Azure AD) token federation, and complete audit logging.",
+        "Role-based access control and tenant isolation enforced on the server, Microsoft Entra ID sign-in, and audit logging.",
       tag: "Security & Governance",
     },
     {
       icon: <Zap className="w-5 h-5 text-amber-500" />,
       title: "Real-Time Event Streams & WebSockets",
       description:
-        "Building sub-40ms bidirectional sync pipelines with state machine reconciliation, heartbeat monitoring, exponential reconnection backoff, and concurrent multi-client presence.",
+        "Live multi-user editing over WebSockets, with presence, reconnection and conflict-free merging of simultaneous edits.",
       tag: "Real-Time Systems",
     },
     {
       icon: <Boxes className="w-5 h-5 text-[var(--accent-secondary)]" />,
       title: "Decoupled Microservices & Clean Architecture",
       description:
-        "Structuring modular backend services in NestJS and Node.js that isolate domain entities, enforce contract boundaries, and maintain high throughput under burst traffic.",
+        "Modular NestJS and Node.js services with clear boundaries between business domains.",
       tag: "Scalable Architecture",
     },
     {
       icon: <Server className="w-5 h-5 text-emerald-500" />,
       title: "DevOps, Containerization & Linux",
       description:
-        "Optimizing multi-stage Docker container builds, configuring high-performance Nginx reverse proxies, Linux server hardening, and executing automated zero-downtime CI/CD deployments.",
+        "Docker builds, Nginx reverse proxies, Linux servers, and releases through CI/CD pipelines.",
       tag: "DevOps & Infrastructure",
     },
   ];
@@ -128,8 +130,8 @@ export function About() {
               <span>Architectural Philosophy</span>
             </div>
             <h2 className="section-title mb-6">
-              Building systems with mathematical rigor &amp;{" "}
-              <span className="section-serif-accent">production resilience.</span>
+              Building business software that is{" "}
+              <span className="section-serif-accent">correct and maintainable.</span>
             </h2>
             <p className="text-[var(--text-secondary)] text-sm sm:text-base leading-relaxed mb-6">
               Software engineering is about designing durable, maintainable ecosystems that can reliably scale under enterprise demands. Whether architecting ERP systems for UK enterprises at <strong className="text-[var(--text-primary)]">Tedekstra Limited</strong> or low-latency collaborative document canvases, I focus on clean boundaries, defensive security, and fluid user experiences.
@@ -300,11 +302,6 @@ export function About() {
                   {pillar.description}
                 </p>
               </div>
-
-              <div className="mt-6 pt-4 border-t border-[var(--border-subtle)] flex items-center gap-2 text-xs font-telemetry text-[var(--text-muted)]">
-                <span className="w-1.5 h-1.5 rounded-full bg-[var(--accent-cyan)]" />
-                <span>Production Tested</span>
-              </div>
             </div>
           ))}
         </div>
@@ -349,13 +346,13 @@ export function About() {
 
           <div>
             <span className="block font-telemetry text-3xl sm:text-4xl font-extrabold text-[var(--accent-secondary)] mb-1">
-              100%
+              3
             </span>
             <span className="text-xs sm:text-sm font-semibold text-[var(--text-primary)] block">
-              Agile &amp; Delivery Cadence
+              Products Built Myself
             </span>
             <span className="text-xs text-[var(--text-muted)] mt-1 block">
-              Code Reviews &amp; Testing CI/CD
+              ERP • Real-time docs • HR
             </span>
           </div>
         </div>
